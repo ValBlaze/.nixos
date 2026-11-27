@@ -26,6 +26,12 @@
     gnome-boxes
   ];
 
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [Compx LAMZU Pro 1K Receiver]
+    MatchName=Compx LAMZU Pro 1K Receiver
+    ModelBouncingKeys=1
+  '';
+
   virtualisation = {
     libvirtd.enable = true;
     docker.enable = false;
