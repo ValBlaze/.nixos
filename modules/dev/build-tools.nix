@@ -11,7 +11,10 @@
     rustfmt
     clippy
     clang
-    python3
+    (python3.withPackages (ps: [
+      ps.websockets
+      ps.requests
+    ]))
     uv
     quickshell
   ];

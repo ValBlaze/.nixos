@@ -27,8 +27,8 @@
   ];
 
   environment.etc."libinput/local-overrides.quirks".text = ''
-    [Compx LAMZU Pro 1K Receiver]
-    MatchName=Compx LAMZU Pro 1K Receiver
+    [No Debounce]
+    MatchUdevType=mouse
     ModelBouncingKeys=1
   '';
 

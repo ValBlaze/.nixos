@@ -5,15 +5,15 @@
 
 {
   environment.systemPackages = with pkgs; [
-    nautilus
-    seahorse
-    gnome-calculator
-    gnome-clocks
-    gnome-tweaks
+    # nautilus
+    # seahorse
+    # gnome-calculator
+    # gnome-clocks
+    # gnome-tweaks
   ];
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = false;
+  services.desktopManager.gnome.enable = false;
 
   programs.dconf.profiles.gdm.databases = [
     {

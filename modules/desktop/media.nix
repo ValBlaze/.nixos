@@ -8,5 +8,6 @@
     pkgsRocm.ffmpeg-full
     yt-dlp
     spotify
+    mpv
   ];
 }

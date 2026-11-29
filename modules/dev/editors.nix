@@ -12,6 +12,7 @@
     nil
     nixd
     ghostty
+    claude-code
   ];
 
   environment.shellAliases = {

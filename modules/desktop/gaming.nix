@@ -9,19 +9,6 @@
     winetricks
     bottles
     heroic
-
-    prismlauncher
-    libX11
-    libXtst
-    libxkbcommon
-    libxcb
-    libXt
-    libXinerama
-    libglvnd
-    jemalloc
-    waywall
-    openjdk21
-
     mangohud
   ];
 
