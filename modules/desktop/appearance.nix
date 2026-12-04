@@ -8,6 +8,7 @@
     kdePackages.breeze
     adwaita-icon-theme
     # qt6Packages.qt6ct
+    matugen
   ];
 
   # hjem.users.valblaze = {
