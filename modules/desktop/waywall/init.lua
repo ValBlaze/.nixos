@@ -1,75 +1,96 @@
--- ==== WAYWALL GENERIC CONFIG ====
-local main = require("main")
+local waywall = require("waywall")
+local helpers = require("waywall.helpers")
+local utils = require("utils")
 
-local remaps = require("remaps")
+NORMAL_SENS, TALL_SENS = 4.39040021, 0.29617377
 
-local cfg = {
-	debug_text = false,
-
-	-- ==== LOOKS ====
-	resolution = { 1920, 1080 },
-
-	bg_col = "#000000",
-	toggle_bg_picture = true,
-	text_col = "#FFFFFF",
-	pie_chart_1 = "#EC6E4E",
-	pie_chart_2 = "#46CE66",
-	pie_chart_3 = "#E446C4",
-
-	ninbot_anchor = {
-		position = "topright", -- topleft, top, topright, left, right, bottomleft, bottomright
-		x = 0,
-		y = 130, -- offset
-	},
-	ninbot_opacity = 1, -- 0 to 1
-
-	-- ==== ALTERNATIVE RESOLUTIONS ====
-	thin_res = { 340, 1080 },
-	wide_res = { 1920, 300 },
-	tall_res = { 384, 16384 },
-
-	-- ==== MIRRORS ====
-	e_count = { enabled = true, x = 1340, y = 300, size = 5, colorkey = true, show_c = false },
-
-	thin_pie = { enabled = true, x = 1200, y = 400, size = 4, colorkey = true }, -- Turning off colorkeying also maintains the original pie chart's dimensions and shows the percentages
-	tall_pie = { enabled = true, x = 1200, y = 400, size = 4, colorkey = true }, -- Leave same as thin for seamlessness
-
-	thin_percent = { enabled = true, x = 1300, y = 850, size = 6 },
-	tall_percent = { enabled = true, x = 1300, y = 850, size = 6 }, -- Leave same as thin for seamlessness
-	percentages_match_text = false, -- Enabling this makes the percentages match the text color rather than the pie colors
-
-	measuring_window = { x = 30, y = 340, size = 10 },
-	stretched_measure = true,
-
-	use_shaders = true, -- Only applies to mirrors with colorkey enabled
-
-	-- ==== MACROS ====
-	-- resolution changes
-	thin = { key = "*-Alt_L", f3_safe = false, ingame_only = true },
-	wide = { key = "*-B", f3_safe = true, ingame_only = true },
-	tall = { key = "*-F4", f3_safe = true, ingame_only = false },
-
-	-- startup actions
-	toggle_fullscreen_key = "Control-F",
-	launch_paceman_key = "Control-P",
-
-	-- during game actions
-	toggle_ninbot_key = "*-Delete",
-	toggle_remaps_key = "*-Insert",
-
-	-- ==== KEYBOARD ====
-	xkb_config = { -- set any setting to nil if unwanted
-		enabled = false,
-		layout = "mc", -- ~/.config/xkb/symbols/mc
-		rules = nil, -- ~/.config/xkb/rules/...
-		variant = "basic",
-		options = "caps:none",
-	},
-	remaps_text_config = { text = "chat mode", x = 30, y = 30, size = 2, color = "#000000" },
-
-	-- ==== MISC ====
-	sens_change = { enabled = true, normal = 4.39040021, tall = 0.29617377 },
-	enable_resize_animations = false,
+RESOLUTIONS = {
+	NORMAL = { W = 1920, H = 1080 },
+	THIN = { W = 340, H = 1080 },
+	TALL = { W = 384, H = 16384 },
+	WIDE = { W = 1920, H = 300 },
 }
 
-return main(cfg, remaps)
+RESIZE_ANIMATIONS = true
+
+local config = {
+	theme = {
+		background = "#000000ff",
+		background_png = "",
+
+		cursor_theme = "",
+		cursor_icon = "",
+		cursor_size = 0,
+
+		ninb_anchor = {
+			position = "topright", -- topleft, top, topright, left, right, bottomleft, bottomright
+			x = 0,
+			y = 130, -- offset
+		},
+		-- Requires that your compositor supports the alpha_modifier_v1 protocol.
+		ninb_opacity = 1.0,
+	},
+
+	input = {
+		-- XKB keymap options
+		layout = "",
+		model = "",
+		rules = "",
+		variant = "",
+		options = "",
+
+		-- Key/button remappings
+		remaps = {},
+
+		-- Key repeat
+		repeat_rate = -1, -- let the compositor decide.
+		repeat_delay = -1,
+
+		-- Mouse options
+		sensitivity = NORMAL_SENS, -- when Raw Input is disabled ingame.
+		raw_sensitivity = NORMAL_SENS, -- when Raw Input is enabled or when playing on new versions (≥ 26.3).
+		confine_pointer = false,
+	},
+
+	-- Set a custom game resolution while in fullscreen mode.
+	window = {
+		fullscreen_width = 0,
+		fullscreen_height = 0,
+	},
+
+	experimental = {
+		debug = false,
+		jit = false,
+		tearing = true,
+	},
+
+	actions = utils.actions({
+		-- Resolution macros
+		["*-Alt_L"] = {
+			function()
+				utils.toggle_resolution(RESOLUTIONS.THIN)
+			end,
+			ingame_only = true,
+		},
+		["*-F4"] = {
+			function()
+				utils.toggle_resolution(RESOLUTIONS.TALL)
+			end,
+			f3_safe = true,
+		},
+		["*-B"] = {
+			function()
+				utils.toggle_resolution(RESOLUTIONS.WIDE)
+			end,
+			ingame_only = true,
+			f3_safe = true,
+		},
+
+		["Control-F"] = waywall.toggle_fullscreen,
+		["*-Delete"] = utils.toggle_ninbot,
+	}),
+}
+
+require("shaders")(config)
+
+return config
