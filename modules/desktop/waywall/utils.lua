@@ -26,7 +26,7 @@ function M.actions(list)
 				local prev_action = action
 				action = function()
 					if waywall.get_key("F3") then
-						return
+						return false
 					end
 					prev_action()
 				end

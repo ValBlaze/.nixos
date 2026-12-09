@@ -2,6 +2,8 @@ local waywall = require("waywall")
 local helpers = require("waywall.helpers")
 local utils = require("utils")
 
+WAYWALL_CONFIG_PATH = os.getenv("XDG_CONFIG_HOME") .. "/waywall/"
+
 NORMAL_SENS, TALL_SENS = 4.39040021, 0.29617377
 
 RESOLUTIONS = {
@@ -10,13 +12,12 @@ RESOLUTIONS = {
 	TALL = { W = 384, H = 16384 },
 	WIDE = { W = 1920, H = 300 },
 }
-
 RESIZE_ANIMATIONS = true
 
 local config = {
 	theme = {
-		background = "#000000ff",
-		background_png = "",
+		background = "#000000FF",
+		background_png = WAYWALL_CONFIG_PATH .. "resources/background.png",
 
 		cursor_theme = "",
 		cursor_icon = "",
@@ -25,7 +26,7 @@ local config = {
 		ninb_anchor = {
 			position = "topright", -- topleft, top, topright, left, right, bottomleft, bottomright
 			x = 0,
-			y = 130, -- offset
+			y = 126, -- offset
 		},
 		-- Requires that your compositor supports the alpha_modifier_v1 protocol.
 		ninb_opacity = 1.0,
@@ -92,5 +93,12 @@ local config = {
 }
 
 require("shaders")(config)
+
+waywall.listen("state", function()
+	local state = waywall.state()
+	if state.screen ~= "inworld" then
+		utils.toggle_resolution(RESOLUTIONS.NORMAL)
+	end
+end)
 
 return config
