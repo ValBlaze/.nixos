@@ -26,8 +26,11 @@ local PIE = {
 	BORDER_WIDTH = 2, -- plus 1px of padding for AA
 }
 
+-- SRC for one line. The vertex shader will scan
+-- other lines depending on the ROW_HEIGHT and ROW_COUNT.
 local PIE_PERCENT_RELATIVE_SRC = { X = 93, Y = 221, W = 13, H = 9 }
-local PIE_CATEGORY_RELATIVE_SRC = { X = 331, Y = 221, W = 238, H = 9 }
+local PIE_CATEGORY_RELATIVE_SRC = { X = 331, Y = 221, W = 238, H = 10 }
+
 local PIE_ROW_HEIGHT = 8
 local PIE_ROW_COUNT = 12
 
@@ -57,6 +60,24 @@ local PIE_TEXT = {
 		SCALE = 4,
 		SRC_COLOR = "#c2cbc2",
 		TEXT_COLOR = "#c2cbc2",
+		BORDER_COLOR = "#000000",
+	},
+	TICK_CATEGORY = {
+		RELATIVE_SRC = PIE_CATEGORY_RELATIVE_SRC,
+		X = 1200,
+		Y = 944,
+		SCALE = 4,
+		SRC_COLOR = "#6543ca",
+		TEXT_COLOR = "#6543ca",
+		BORDER_COLOR = "#000000",
+	},
+	LEVEL_CATEGORY = {
+		RELATIVE_SRC = PIE_CATEGORY_RELATIVE_SRC,
+		X = 1200,
+		Y = 900,
+		SCALE = 4,
+		SRC_COLOR = "#63cac1",
+		TEXT_COLOR = "#63cac1",
 		BORDER_COLOR = "#000000",
 	},
 }
