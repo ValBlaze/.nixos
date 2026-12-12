@@ -66,7 +66,6 @@
         { pkgs }: {
           neovim = inputs.mnw.lib.wrap { inherit inputs pkgs; } ./nvim;
           davinci-resolve-studio = pkgs.callPackage ./packages/davinci-resolve-studio.nix { };
-          gluur = pkgs.callPackage ./gluur.nix { };
         }
       );
     };
