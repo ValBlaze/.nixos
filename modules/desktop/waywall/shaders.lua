@@ -29,13 +29,13 @@ local PIE = {
 -- SRC for one line. The vertex shader will scan
 -- other lines depending on the ROW_HEIGHT and ROW_COUNT.
 local PIE_PERCENT_RELATIVE_SRC = { X = 93, Y = 221, W = 13, H = 9 }
-local PIE_CATEGORY_RELATIVE_SRC = { X = 331, Y = 221, W = 238, H = 10 }
 
 local PIE_ROW_HEIGHT = 8
-local PIE_ROW_COUNT = 12
+local PIE_ROW_COUNT = 5
 
 local PIE_TEXT = {
 	BLOCK_ENTITIES_PERCENT = {
+		RESOLUTIONS = { RESOLUTIONS.THIN, RESOLUTIONS.TALL },
 		RELATIVE_SRC = PIE_PERCENT_RELATIVE_SRC,
 		X = 1318,
 		Y = 475,
@@ -45,6 +45,7 @@ local PIE_TEXT = {
 		BORDER_COLOR = "#5A360E",
 	},
 	UNSPECIFIED_PERCENT = {
+		RESOLUTIONS = { RESOLUTIONS.THIN, RESOLUTIONS.TALL },
 		RELATIVE_SRC = PIE_PERCENT_RELATIVE_SRC,
 		X = 1318,
 		Y = 539,
@@ -53,31 +54,14 @@ local PIE_TEXT = {
 		TEXT_COLOR = "#45CB65",
 		BORDER_COLOR = "#335830",
 	},
-	GAMERENDERER_CATEGORY = {
-		RELATIVE_SRC = PIE_CATEGORY_RELATIVE_SRC,
-		X = 1200,
-		Y = 900,
-		SCALE = 4,
-		SRC_COLOR = "#c2cbc2",
-		TEXT_COLOR = "#c2cbc2",
-		BORDER_COLOR = "#000000",
-	},
-	TICK_CATEGORY = {
-		RELATIVE_SRC = PIE_CATEGORY_RELATIVE_SRC,
-		X = 1200,
-		Y = 944,
-		SCALE = 4,
-		SRC_COLOR = "#6543ca",
-		TEXT_COLOR = "#6543ca",
-		BORDER_COLOR = "#000000",
-	},
-	LEVEL_CATEGORY = {
-		RELATIVE_SRC = PIE_CATEGORY_RELATIVE_SRC,
-		X = 1200,
-		Y = 900,
-		SCALE = 4,
-		SRC_COLOR = "#63cac1",
-		TEXT_COLOR = "#63cac1",
+	MOB_SPAWNER_PERCENT = {
+		RESOLUTIONS = { RESOLUTIONS.NORMAL },
+		RELATIVE_SRC = { X = 93, Y = 221, W = 27, H = 9 },
+		X = 1643,
+		Y = 725,
+		SCALE = 8,
+		SRC_COLOR = "#4DE1CA",
+		TEXT_COLOR = "#4DE1CA",
 		BORDER_COLOR = "#000000",
 	},
 }
@@ -88,6 +72,7 @@ local MEASURING_WINDOW = {
 	Y = 340,
 	SIZE = 10,
 	OVERLAY_PATH = WAYWALL_CONFIG_PATH .. "resources/measuring_overlay.png",
+	BORDER_PATH = WAYWALL_CONFIG_PATH .. "resources/measuring_border.png",
 }
 
 -- ==== HELPERS ====
@@ -272,6 +257,37 @@ return function(config)
 		depth = 3,
 	}, RESOLUTIONS.TALL.W, RESOLUTIONS.TALL.H)
 
+	-- Measuring border
+	helpers.res_image(MEASURING_WINDOW.BORDER_PATH, {
+		dst = {
+			x = 0,
+			y = 0,
+			w = RESOLUTIONS.NORMAL.W,
+			h = RESOLUTIONS.NORMAL.H,
+		},
+		depth = 3,
+	}, RESOLUTIONS.TALL.W, RESOLUTIONS.TALL.H)
+
+	-- Pie text
+	for name, text in pairs(PIE_TEXT) do
+		for _, res in ipairs(text.RESOLUTIONS) do
+			local width = res == RESOLUTIONS.NORMAL and 0 or res.W
+			local height = res == RESOLUTIONS.NORMAL and 0 or res.H
+
+			helpers.res_mirror({
+				src = relative_src(res, text.RELATIVE_SRC),
+				dst = {
+					x = text.X,
+					y = text.Y,
+					w = text.RELATIVE_SRC.W * text.SCALE,
+					h = text.RELATIVE_SRC.H * text.SCALE,
+				},
+				depth = 3,
+				shader = name,
+			}, width, height)
+		end
+	end
+
 	for _, res in ipairs({ RESOLUTIONS.THIN, RESOLUTIONS.TALL }) do
 		-- E-count
 		helpers.res_mirror({
@@ -318,20 +334,5 @@ return function(config)
 			depth = 3,
 			shader = "pie_border",
 		}, res.W, res.H)
-
-		-- Pie text
-		for name, text in pairs(PIE_TEXT) do
-			helpers.res_mirror({
-				src = relative_src(res, text.RELATIVE_SRC),
-				dst = {
-					x = text.X,
-					y = text.Y,
-					w = text.RELATIVE_SRC.W * text.SCALE,
-					h = text.RELATIVE_SRC.H * text.SCALE,
-				},
-				depth = 3,
-				shader = name,
-			}, res.W, res.H)
-		end
 	end
 end

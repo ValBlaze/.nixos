@@ -54,7 +54,11 @@ end
 
 function M.toggle_ninbot()
 	if not is_ninbot_running() then
-		waywall.exec("ninjabrain-bot")
+		waywall.exec(
+			("java -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=javax.swing.plaf.metal.MetalLookAndFeel -jar %s"):format(
+				WAYWALL_CONFIG_PATH .. "resources/ninjabrain-bot.jar"
+			)
+		)
 		waywall.show_floating(true)
 	else
 		helpers.toggle_floating()
@@ -72,14 +76,14 @@ function M.toggle_resolution(resolution)
 
 	if active_width == width and active_height == height then
 		if RESIZE_ANIMATIONS then
-			os.execute('echo "0x0" > ~/.resetti_state')
+			os.execute('echo "0x0" > ' .. RESOLUTION_FILE)
 			waywall.sleep(17)
 		end
 		waywall.set_resolution(0, 0)
 		M.set_sensitivity(NORMAL_SENS)
 	else
 		if RESIZE_ANIMATIONS then
-			os.execute(string.format('echo "%dx%d" > ~/.resetti_state', width, height))
+			os.execute(string.format('echo "%dx%d" > ' .. RESOLUTION_FILE, width, height))
 			waywall.sleep(17)
 		end
 		waywall.set_resolution(width, height)

@@ -7,12 +7,17 @@ WAYWALL_CONFIG_PATH = os.getenv("XDG_CONFIG_HOME") .. "/waywall/"
 NORMAL_SENS, TALL_SENS = 4.39040021, 0.29617377
 
 RESOLUTIONS = {
+	-- use { 0, 0 } when setting resolution via waywall
 	NORMAL = { W = 1920, H = 1080 },
+
 	THIN = { W = 340, H = 1080 },
 	TALL = { W = 384, H = 16384 },
 	WIDE = { W = 1920, H = 300 },
 }
 RESIZE_ANIMATIONS = true
+RESOLUTION_FILE = os.getenv("XDG_STATE_HOME") .. "/waywall/resolution_state"
+
+local remaps = {}
 
 local config = {
 	theme = {
@@ -41,7 +46,7 @@ local config = {
 		options = "",
 
 		-- Key/button remappings
-		remaps = {},
+		remaps = { ["PAGEDOWN"] = "0" },
 
 		-- Key repeat
 		repeat_rate = -1, -- let the compositor decide.
@@ -75,6 +80,11 @@ local config = {
 		},
 		["*-F4"] = {
 			function()
+				local state = waywall.state()
+				if state.screen ~= "inworld" or state.inworld == "menu" then
+					return
+				end
+
 				utils.toggle_resolution(RESOLUTIONS.TALL)
 			end,
 			f3_safe = true,
@@ -88,17 +98,20 @@ local config = {
 		},
 
 		["Control-F"] = waywall.toggle_fullscreen,
-		["*-Delete"] = utils.toggle_ninbot,
+
+		["*-End"] = utils.toggle_ninbot,
+		["*-C"] = function() -- ninbot appears if already open
+			if waywall.get_key("F3") then
+				waywall.show_floating(true)
+			end
+			return false
+		end,
+
+		["*-F5"] = utils.mpk,
 	}),
 }
 
 require("shaders")(config)
-
-waywall.listen("state", function()
-	local state = waywall.state()
-	if state.screen ~= "inworld" then
-		utils.toggle_resolution(RESOLUTIONS.NORMAL)
-	end
-end)
+require("listeners")(config)
 
 return config

@@ -18,7 +18,7 @@
       ];
     })
     waywall
-    ninjabrain-bot
+    jdk21 # ninjabrain-bot dependency
   ];
 
   hjem.users.valblaze = {
