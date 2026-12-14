@@ -96,4 +96,58 @@ function M.toggle_resolution(resolution)
 	end
 end
 
+local function quit()
+	for _, key in ipairs({
+		"Esc",
+		"Esc",
+		"Tab",
+		"Space",
+		"Esc",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Tab",
+		"Space",
+	}) do
+		waywall.press_key(key)
+	end
+end
+
+function M.mpk()
+	if waywall.state().screen == "inworld" then
+		quit()
+		waywall.sleep(300)
+	end
+	if waywall.state().screen == "title" then
+		for _, key in ipairs({
+			"Esc",
+			"Esc",
+			"Tab",
+			"Space",
+			"Backspace",
+			"Tab",
+			"Tab",
+			"Tab",
+			"Space",
+			"Tab",
+			"Space",
+			"Space",
+			"Tab",
+			"Tab",
+			"Tab",
+			"Tab",
+			"Tab",
+			"Tab",
+			"Space",
+		}) do
+			waywall.press_key(key)
+			waywall.sleep(10)
+		end
+	end
+end
+
 return M

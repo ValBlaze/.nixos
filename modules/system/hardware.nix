@@ -39,5 +39,6 @@
       enable = true;
       dockerCompat = true;
     };
+    # waydroid.enable = true;
   };
 }
