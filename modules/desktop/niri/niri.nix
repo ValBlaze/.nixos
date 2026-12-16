@@ -1,11 +1,12 @@
 {
   pkgs,
+  lib,
   ...
 }:
 
 {
   programs.niri.enable = true;
-  programs.dux-shell.enable = false;
+  programs.dux-shell.enable = lib.mkDefault false;
 
   environment.systemPackages = with pkgs; [
     xwayland-satellite

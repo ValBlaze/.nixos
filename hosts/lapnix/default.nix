@@ -10,4 +10,6 @@
   ];
 
   networking.hostName = "lapnix";
+
+  programs.dux-shell.enable = true;
 }
